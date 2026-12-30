@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mantenimiento Predictivo LSTM · NASA C-MAPSS FD001</title>
+<meta name="description" content="Predicción de vida útil restante (RUL) con LSTM sobre NASA C-MAPSS FD001: Grid Search, evaluación intrínseca y extrínseca, SHAP.">
+<style>
+:root{--bg:#0b1d26;--card:#12303d;--ink:#e8f4f1;--mut:#9cc2bb;--acc:#3ddc97;--acc2:#4cc9f0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#0b1d26,#102a35);color:var(--ink);line-height:1.6}
+main{max-width:980px;margin:auto;padding:32px 20px 60px}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:.2em 0}h2{color:var(--acc);margin-top:2em}
+.tag{color:var(--mut);font-style:italic}
+.card{background:var(--card);border-radius:14px;padding:18px 20px;margin:16px 0;box-shadow:0 6px 20px #0005}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 10px;text-align:right;border-bottom:1px solid #ffffff1a}
+th:first-child,td:first-child{text-align:left}th{color:var(--acc2)}tr.best td{color:var(--acc);font-weight:600}
+img{max-width:100%;border-radius:10px;background:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi b{display:block;font-size:1.9rem;color:var(--acc)}.kpi span{color:var(--mut);font-size:.85rem}
+.lang{float:right}button{background:var(--acc);border:0;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer}
+a{color:var(--acc2)}footer{margin-top:40px;color:var(--mut);font-size:.9rem;text-align:center}
+[data-en]{display:none}body.en [data-es]{display:none}body.en [data-en]{display:revert}
+@media (prefers-reduced-motion:no-preference){.card{animation:up .5s ease both}@keyframes up{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<main>
+<button class="lang" id="lang" aria-label="Cambiar idioma / Switch language">EN</button>
+<h1>🛠️ <span data-es>Mantenimiento Predictivo con LSTM</span><span data-en>Predictive Maintenance with LSTM</span></h1>
+<p class="tag"><span data-es>Estimar cuántos ciclos de vida útil le quedan a un motor, a tiempo para planificar su mantenimiento.</span><span data-en>Estimate how many cycles of useful life an engine has left, early enough to schedule maintenance.</span></p>
+
+<div class="kpis">
+<div class="card kpi"><b>13.37</b><span>RMSE LSTM (ciclos / cycles)</span></div>
+<div class="card kpi"><b>14.68</b><span>RMSE Gradient Boosting</span></div>
+<div class="card kpi"><b>0.96</b><span>Recall LSTM (alerta ≤ 30)</span></div>
+<div class="card kpi"><b>100</b><span><span data-es>motores de prueba</span><span data-en>test engines</span></span></div>
+</div>
+
+<h2>📊 <span data-es>Resultados reales</span><span data-en>Real results</span></h2>
+<div class="card"><table>
+<tr><th>Modelo / Model</th><th>RMSE ↓</th><th>MAE ↓</th><th>NASA ↓</th><th>Precision</th><th>Recall</th><th>F1</th></tr>
+<tr class=best><td>LSTM</td><td>13.37</td><td>10.02</td><td>320.42</td><td>0.923</td><td>0.960</td><td>0.941</td></tr>
+<tr><td>Gradient Boosting</td><td>14.68</td><td>10.90</td><td>434.48</td><td>0.952</td><td>0.800</td><td>0.870</td></tr>
+</table>
+<p class="tag"><span data-es>Alerta de mantenimiento cuando la RUL predicha es ≤ 30 ciclos. Una ejecución, semilla 42; datos simulados (FD001).</span><span data-en>Maintenance alert when predicted RUL ≤ 30 cycles. Single run, seed 42; simulated data (FD001).</span></p></div>
+
+<h2>📈 <span data-es>RUL predicha vs. real</span><span data-en>Predicted vs. true RUL</span></h2>
+<div class="card"><img src="results/rul_prediccion.png" alt="RUL predicha y real" loading="lazy"></div>
+<h2>🔍 <span data-es>Sensores más influyentes (SHAP)</span><span data-en>Most influential sensors (SHAP)</span></h2>
+<div class="card"><img src="results/shap_sensores.png" alt="Importancia SHAP por sensor" loading="lazy"></div>
+
+<p><a href="https://github.com/Lizzy0981/predictive-maintenance-lstm-cmapss">📦 GitHub</a> · <a href="https://orcid.org/0009-0009-0274-5624">🆔 ORCID</a> · <a href="https://lizzy0981.github.io">🌐 Portfolio</a></p>
+<footer>🌿 Made with 💚 by Elizabeth Díaz Familia · <span data-es>Código MIT · Documentación CC BY-NC 4.0</span><span data-en>Code MIT · Docs CC BY-NC 4.0</span></footer>
+</main>
+<script>
+(function(){var b=document.getElementById('lang');try{if(localStorage.getItem('l')==='en')document.body.classList.add('en')}catch(e){}
+function s(){b.textContent=document.body.classList.contains('en')?'ES':'EN';document.documentElement.lang=document.body.classList.contains('en')?'en':'es'}
+b.onclick=function(){document.body.classList.toggle('en');try{localStorage.setItem('l',document.body.classList.contains('en')?'en':'es')}catch(e){}s()};s()})();
+</script>
+</body>
+</html>

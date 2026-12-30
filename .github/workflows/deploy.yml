@@ -1,0 +1,58 @@
+# ═══════════════════════════════════════════════════════════════
+#  GitHub Actions — Auto Deploy to GitHub Pages
+#  Predictive Maintenance · LSTM · NASA C-MAPSS FD001
+#  Elizabeth Díaz Familia · Sustainable AI Scientist
+#  Trigger: push to main → deploys the results page automatically
+#  (Vercel deploys from vercel.json when the repo is imported there.)
+# ═══════════════════════════════════════════════════════════════
+
+name: 🚀 Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: ✅ Validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check page and results exist
+        run: |
+          test -f index.html
+          test -f results/metrics.json
+          test -f results/rul_prediccion.png
+          test -f results/shap_sensores.png
+          echo "✅ index.html and results found"
+
+  deploy:
+    name: 🚀 Deploy
+    needs: validate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Stage site (page + results only)
+        run: |
+          mkdir _site
+          cp index.html _site/
+          cp -r results _site/results
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site'
+      - id: deployment
+        uses: actions/deploy-pages@v4

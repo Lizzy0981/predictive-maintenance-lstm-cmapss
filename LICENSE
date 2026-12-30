@@ -1,0 +1,114 @@
+MIT License (código) · Creative Commons BY-NC 4.0 (documentación)
+
+Copyright (c) 2026 Elizabeth Díaz Familia
+
+SOFTWARE — MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DOCUMENTATION (README, results page, figures) — CC BY-NC 4.0
+
+You are free to:
+  - Share    — copy and redistribute the material in any medium or format
+  - Adapt    — remix, transform, and build upon the material
+
+Under the following terms:
+  - Attribution — You must give appropriate credit, provide a link to the license,
+    and indicate if changes were made.
+  - NonCommercial — You may not use the material for commercial purposes.
+
+No additional restrictions — You may not apply legal terms or technological measures
+that legally restrict others from doing anything the license permits.
+
+Full license text: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Data: the NASA C-MAPSS data is NOT covered by this license. It belongs to its
+original source (NASA Ames Prognostics Data Repository) and is not included
+in this repository.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Attribution requirement (required citation format):
+
+  Díaz Familia, E. (2026). Predictive Maintenance with LSTM on NASA C-MAPSS
+  FD001 (v1.0.0) [Software]. Investigación Independiente. Santo Domingo Este,
+  República Dominicana.
+  ORCID: https://orcid.org/0009-0009-0274-5624
+  https://github.com/Lizzy0981/predictive-maintenance-lstm-cmapss
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🛠️ Predictive Maintenance · LSTM · NASA C-MAPSS FD001 — v1.0.0
+
+Proyecto desarrollado de forma independiente en diciembre de 2026 para
+demostrar un flujo de aprendizaje automático completo y reproducible:
+preparación de datos, LSTM, Grid Search, evaluación intrínseca y extrínseca,
+y explicabilidad con SHAP.
+
+Contenido incluido en esta versión (v1.0.0):
+
+  📐 Preparación de datos
+     15 sensores con varianza, RUL limitada a 125 ciclos, normalización con
+     estadísticas del entrenamiento y división por motor (sin fuga).
+
+  🧠 Modelo LSTM (PyTorch)
+     Ventanas de 30 ciclos, parada temprana, semilla 42.
+
+  🔎 Grid Search
+     8 combinaciones: hidden_size, num_layers y learning rate.
+
+  📊 Evaluación
+     RMSE 13.37 · MAE 10.02 · puntaje NASA 320.42 en 100 motores de prueba;
+     alerta de mantenimiento (RUL ≤ 30): precisión 0.923, recall 0.960.
+
+  🔍 Explicabilidad (SHAP)
+     Importancia por sensor: s12, s11, s7, s4 y s13 lideran.
+
+  🧪 Calidad
+     12 pruebas automatizadas con datos sintéticos y despliegue automático.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔗 Recursos relacionados:
+  Portfolio:      https://lizzy0981.github.io
+  Repositorio:    https://github.com/Lizzy0981/predictive-maintenance-lstm-cmapss
+  Resultados:     https://lizzy0981.github.io/predictive-maintenance-lstm-cmapss/
+  ORCID:          https://orcid.org/0009-0009-0274-5624
+  LinkedIn:       https://linkedin.com/in/eli-familia/
+  GitHub:         https://github.com/Lizzy0981
+  Email:          lizzyfamilia@gmail.com
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🙏 Agradecimientos a quienes hacen posible este trabajo:
+
+  Saxena et al. (PHM 2008) — modelo de propagación de daño y datos C-MAPSS
+  NASA Ames Prognostics Center of Excellence — repositorio de datos
+  Hochreiter & Schmidhuber (1997) — arquitectura LSTM
+  Lundberg & Lee (NeurIPS 2017) — SHAP
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+"Un motor no avisa cuando va a fallar; sus sensores sí. Aprender a leerlos
+es la diferencia entre reparar y prevenir."
+— Elizabeth Díaz Familia, 2026

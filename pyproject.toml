@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "predictive-maintenance-lstm"
+version = "1.0.0"
+description = "Predicción de vida útil restante (RUL) con LSTM, Grid Search y SHAP sobre NASA C-MAPSS"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Elizabeth Díaz Familia" }]
+dependencies = ["numpy", "pandas", "scikit-learn", "torch", "shap", "matplotlib"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
